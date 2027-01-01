@@ -1,17 +1,19 @@
 name: Data job
 # Collects prices, news and risk checks, then publishes them to the "data" branch, which the site reads.
+# Each run starts the next one about 15 minutes later. GitHub's own timer is the backup that restarts a broken chain.
 on:
   schedule:
     - cron: '4,19,34,49 * * * *'
   # A change to the job itself also starts it.
   push: { branches: [main], paths: [.github/workflows/data.yml, 'backend/src/**'] }
   workflow_dispatch:
-concurrency: { group: data, cancel-in-progress: false }
-permissions: { contents: write }
+permissions: {}
 jobs:
   run:
     # To pause it, set the repository variable DATA_JOB to "off". Starting it by hand always works.
     if: github.event_name == 'workflow_dispatch' || vars.DATA_JOB != 'off'
+    concurrency: { group: data, cancel-in-progress: false }
+    permissions: { contents: write }
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -24,6 +26,7 @@ jobs:
           mkdir -p web/public/data
           if git fetch --depth 1 origin data; then git archive FETCH_HEAD | tar -x -C web/public/data; fi
       - run: npm run job
+        timeout-minutes: 8
         env:
           NETWORK: ${{ vars.NETWORK || 'mainnet+testnet' }}
           KEEPER_KEY: ${{ secrets.KEEPER_KEY }}
@@ -37,3 +40,22 @@ jobs:
           git config user.email 'actions@users.noreply.github.com'
           git add -A && git commit -qm "Data $(date -u +%FT%RZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+  next:
+    # Also runs when collecting failed, so one bad run does not end the chain. "off" ends it.
+    needs: run
+    if: ${{ !cancelled() && vars.DATA_JOB != 'off' && !github.event.repository.fork }}
+    # Only one run waits at a time: a newer one replaces it, so there is never a second chain.
+    concurrency: { group: data-next, cancel-in-progress: true }
+    permissions: { actions: write }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait
+        run: sleep 780
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sS --fail-with-body --retry 6 --retry-delay 10 --retry-all-errors -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/data.yml/dispatches" -d '{"ref":"main"}'
