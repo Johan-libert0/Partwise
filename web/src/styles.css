@@ -269,6 +269,8 @@ textarea.input { resize: vertical; min-height: 84px; }
 /* ------------------------------------------------------------ front page */
 /* The first screen holds the heading, the introduction and two buttons, in its middle. The space below equals the bar above. */
 .hero { --bar: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: clamp(24px, 2.4vw, 36px); min-height: max(400px, calc(100svh - var(--bar))); padding: 24px 0 calc(24px + var(--bar)); }
+/* The font's full width. 700 is its heaviest weight, so a thin line in the letters' own colour makes them thicker. */
+.hero > h1 { font-size: clamp(2rem, min(11vw, 1.5rem + 4.4vw), 5.5rem); font-stretch: 100%; line-height: 1.08; letter-spacing: 0.015em; word-spacing: 0.1em; -webkit-text-stroke: 0.022em currentColor; }
 .hero > p { max-width: 56ch; color: var(--ink-2); font-size: 1rem; line-height: 1.7; text-wrap: pretty; }
 @media (max-width: 720px) { .hero { --bar: 68px; } }
 .hero > .row { justify-content: center; }

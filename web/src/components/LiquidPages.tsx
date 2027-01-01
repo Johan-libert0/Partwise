@@ -329,13 +329,18 @@ export default function LiquidPages({ path, next, prev, look, preview }: {
       e.preventDefault() // nothing left to scroll here, and a late scroll would move the next page
       if (arrived > 0 && now - arrived < DWELL) return
       pointerX = e.clientX / root().clientWidth
+      total = Math.sign(total) === s && gap < 1_000 ? total + dy : dy
       if (!calm.matches && begin(s)) {
+        // The pictures can become ready in the middle of a sweep: what was scrolled until then counts too.
+        const whole = want === s || Math.abs(total) / window.innerHeight > 0.4
+        target = clamp(total / window.innerHeight, Math.min(0, s), Math.max(0, s))
+        total = want = 0
+        clearTimeout(wantTimer)
+        if (whole) return release(true, false)
         held = true
-        target = clamp(dy / window.innerHeight, Math.min(0, s), Math.max(0, s))
         idle = window.setTimeout(settle, HOLD)
         return wake()
       }
-      total = Math.sign(total) === s && gap < 1_000 ? total + dy : dy
       if (Math.abs(total) / window.innerHeight > ADVANCE) { total = 0; leap(s) }
     }
 

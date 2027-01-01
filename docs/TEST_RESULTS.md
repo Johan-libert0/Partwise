@@ -86,6 +86,11 @@ Added on 1 January 2027, for both versions: "What is it worth?", expected agains
 - Found and fixed: Safari's engine refused the fonts in the page pictures used while scrolling; browsers checked every file again on each visit.
 - After these fixes the page tests in Safari's engine and the simulated iPhone, the scrolling tests in the other three setups, and the switch and background tests in Edge and Safari's engine were repeated. Two scrolling tests failed once each while several browsers ran at the same time: one in Safari's engine, one in Firefox. Alone they passed 10 of 10 and 4 of 4, the same as without the fixes.
 
+## Larger front-page heading, and scrolling that was sometimes ignored
+1 January 2027. All page tests ran on the final code: Edge, Firefox and Safari's engine 88 of 88, simulated Pixel 85, simulated iPhone 84 (the rest do not apply to phones). Switch and background: 19 of 19 in Edge and Safari's engine. Wallet tests were not repeated; nothing about trading changed.
+
+- Found and fixed: when the next page's picture became ready in the middle of a scroll, the scrolling done until then was forgotten and the page sprang back. This explains most of the single failures of the long scrolling test noted above, where the cause was not found or other programs were blamed. A new test fails every time without the fix and passes with it in Edge, Firefox and Safari's engine.
+
 **Browser setups:** Edge, Firefox, Safari's engine (WebKit), a simulated iPhone 15 and a simulated Pixel 7. The simulations copy the screen, touch and browser engine; they are not real phones. 
 
 **Notes on the last full round**

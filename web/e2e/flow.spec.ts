@@ -114,6 +114,26 @@ test('one long sweep is one page', async ({ page }) => {
   await page.waitForTimeout(1_500)
   expect(await went(page)).toEqual(['/news'])
 })
+test('a sweep that starts before the next page is ready still counts in full', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'needs a mouse wheel')
+  for (let i = 0; i < 3; i++) {
+    await open(page, '/')
+    // Small wheel steps from the first moment, ending as soon as the liquid shows. Together they are more than enough.
+    const turned = await page.evaluate(async () => {
+      let sum = 0
+      scrollTo({ top: 1e7, behavior: 'instant' }) // these events do not scroll by themselves
+      const moving = () => document.querySelector<HTMLElement>('canvas.liquid')!.style.visibility === 'visible'
+      for (let n = 0; n < 400 && !moving(); n++) {
+        document.querySelector('.main')!.dispatchEvent(new WheelEvent('wheel', { deltaY: 30, bubbles: true, cancelable: true }))
+        sum += 30
+        if (!moving()) await new Promise((ok) => setTimeout(ok, 15))
+      }
+      return sum / innerHeight
+    })
+    expect(turned).toBeGreaterThan(0.15)
+    await isAt(page, 1)
+  }
+})
 test('nothing before the front page or after the last one', async ({ page }) => {
   await open(page, '/')
   await sweep(page, -0.5)

@@ -173,7 +173,7 @@ test('dark grey page, sections see-through and never a closed box', async ({ pag
     const cards = await page.locator('.main .card').evaluateAll((all) => all.map((e) => { const c = getComputedStyle(e); return { fill: c.backgroundColor, lines: [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth].join(' '), frame: e.classList.contains('frame') } }))
     if (path !== '/worth/0') expect(cards.length).toBeGreaterThan(0)
     expect(cards.filter((c) => c.frame).length, path).toBe(path === '/market/0' ? 1 : 0)
-    for (const h of await page.locator('.main :is(h1, h2, h3, th, summary, .facts dt, .activity-ribbon__label), .side :is(.logo .label, .branched-menu__head)').evaluateAll((all) => all.map((e) => { const c = getComputedStyle(e); return `${c.fontWeight} ${c.fontStretch} ${c.fontFamily}` }))) expect(h).toMatch(/^700 75% "?Instrument Sans/)
+    for (const h of await page.locator('.main :is(h1, h2, h3, th, summary, .facts dt, .activity-ribbon__label), .side :is(.logo .label, .branched-menu__head)').evaluateAll((all) => all.map((e) => { const c = getComputedStyle(e); return `${c.fontWeight} ${c.fontStretch} ${e.matches('.hero > h1') ? 'front ' : ''}${c.fontFamily}` }))) expect(h).toMatch(/^700 (75% |100% front )"?Instrument Sans/)
     for (const c of cards) expect(c, path).toEqual({ fill: 'rgba(0, 0, 0, 0)', lines: c.frame ? '0px 0px 0px 0px' : '1px 0px 0px 0px', frame: c.frame })
   }
 })
