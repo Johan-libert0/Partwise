@@ -1,0 +1,1 @@
+Solady 0.1.27, commit 213c210e269b143b8e5728ac823aa71dbad2719d, MIT. Unmodified copies of the files used.

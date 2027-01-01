@@ -1,0 +1,16 @@
+# Backup hosting. Railway is the first choice (see docs/SETUP.md).
+services:
+  - type: web
+    name: partwise
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: web/dist
+    envVars:
+      - { key: VITE_NETWORK, value: mainnet+testnet }
+      - { key: VITE_DATA_URL, sync: false }
+    routes:
+      - { type: rewrite, source: '/*', destination: /index.html }
+    headers:
+      - { path: '/*', name: X-Frame-Options, value: DENY }
+      - { path: '/*', name: X-Content-Type-Options, value: nosniff }
+      - { path: '/*', name: Referrer-Policy, value: strict-origin-when-cross-origin }

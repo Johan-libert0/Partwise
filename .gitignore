@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.secrets/
+.env
+.env.*
+!.env.example
+data-out/
+web/public/data/
+test-results/
+playwright-report/
+shared/deployments/local.json
+shared/deployments/practice.json
+shared/deployments/*-progress.json
+contracts/out/
+contracts/cache/
+dist-v2/

@@ -1,0 +1,59 @@
+{
+  "network": "mainnet",
+  "chainId": 4663,
+  "startBlock": 150618255,
+  "owner": "0xF060e6f9beb38d71af9e5FE6812091088CBD030E",
+  "hub": "0xdF24d7192F3cDa9932b537b7Ae96001bB5F10122",
+  "zap": "0x365A8Bc687dBCc3D53D77c90F2B06d4451C4eaca",
+  "contest": "0xf630ec7750BF3e4b349fD35c91275E978eC74C9b",
+  "weth": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+  "dollars": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "exchange": "0x6131B5fae19EA4f9D964eAc0408E4408b66337b5",
+  "assets": [
+    {
+      "key": "ETH",
+      "id": 0,
+      "token": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73"
+    },
+    {
+      "key": "BTC",
+      "id": 1,
+      "token": "0xCEC185eB182c47d1bA1EFc84e6959e18cd620Be4"
+    },
+    {
+      "key": "TSLA",
+      "id": 2,
+      "token": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d"
+    },
+    {
+      "key": "SPCX",
+      "id": 3,
+      "token": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa"
+    },
+    {
+      "key": "NVDA",
+      "id": 4,
+      "token": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC"
+    },
+    {
+      "key": "GOOGL",
+      "id": 5,
+      "token": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3"
+    },
+    {
+      "key": "AMZN",
+      "id": 6,
+      "token": "0x12f190a9F9d7D37a250758b26824B97CE941bF54"
+    },
+    {
+      "key": "PLTR",
+      "id": 7,
+      "token": "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A"
+    },
+    {
+      "key": "AMD",
+      "id": 8,
+      "token": "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC"
+    }
+  ]
+}

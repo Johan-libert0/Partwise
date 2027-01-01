@@ -1,0 +1,35 @@
+{
+  "name": "partwise",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "web",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "typecheck": "tsc -p web && tsc -p backend",
+    "test": "npm run test -w web && npm run test -w backend",
+    "test:e2e": "npm run test:e2e -w web",
+    "job": "node backend/src/job.ts",
+    "deploy:local": "node backend/src/deploy.ts local",
+    "deploy:testnet": "node backend/src/deploy.ts testnet",
+    "deploy:real": "node backend/src/deploy-real.ts",
+    "practice": "node web/e2e/practice.ts",
+    "live": "node backend/src/live.ts",
+    "handover": "node backend/src/handover.ts testnet",
+    "seed:local": "node web/e2e/seed.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
+  }
+}
