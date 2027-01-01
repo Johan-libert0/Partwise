@@ -3,8 +3,8 @@ name: Data job
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
-  # A change to this file also starts it, so the first run needs no click.
-  push: { branches: [main], paths: [.github/workflows/data.yml] }
+  # A change to the job itself also starts it.
+  push: { branches: [main], paths: [.github/workflows/data.yml, 'backend/src/**'] }
   workflow_dispatch:
 concurrency: { group: data, cancel-in-progress: false }
 permissions: { contents: write }

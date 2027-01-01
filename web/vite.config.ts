@@ -19,7 +19,8 @@ export default defineConfig(({ mode }) => {
   if (names.includes('local')) connect.push('http://127.0.0.1:8545')
   if (env.VITE_RPC_URL) connect.push(new URL(env.VITE_RPC_URL).origin)
   if (dataUrl) connect.push(new URL(dataUrl).origin)
-  const policy = `default-src 'self'; connect-src ${connect.join(' ')}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`
+  // Fonts written into the page as text are needed for the page pictures (lib/snapshot.ts): Safari applies these rules to them too.
+  const policy = `default-src 'self'; connect-src ${connect.join(' ')}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'`
   let out = 'dist'
   return {
     plugins: [
@@ -36,7 +37,7 @@ export default defineConfig(({ mode }) => {
     ],
     define: { __DEPLOYMENTS__: JSON.stringify(deployments) },
     server: { fs: { allow: ['..'] } },
-    build: { target: 'es2022', assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined), // the page's own rules only allow fonts from files
+    build: { target: 'es2022', assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined), // fonts stay separate files that the browser can keep
       chunkSizeWarningLimit: 600 },
     test: { include: ['test/**/*.test.ts'], environment: 'node' },
   }

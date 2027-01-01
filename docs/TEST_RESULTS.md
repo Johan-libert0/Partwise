@@ -80,6 +80,12 @@ Added on 1 January 2027, for both versions: "What is it worth?", expected agains
 - In the first round all 5 setups stopped at claiming test dollars, because an interrupted earlier run had already claimed with the same practice wallet. On a fresh practice chain all passed.
 - Safari's engine at first stopped at the third real-side test: the wallet's balances were not there within 15 seconds. The private copy needs about 7 seconds to fetch a new wallet's balances, against 0.6 on the real network. The test now loads them before it starts, and passed 10 of 10 twice in that engine. The other four setups passed before this change to the test.
 
+## Online
+1 January 2027, on Render. Ten real-money and 14 test-money addresses opened without errors, and the switch works. First paint in three openings: Edge 1.5 to 2.0 seconds, Safari's engine 0.8 to 1.3, Firefox 1.5 to 2.9, simulated Pixel alone 1.4 to 1.6. A first visit straight to the test markets took 5.7 to 7.4 seconds on the simulated Pixel, which draws the background without a graphics chip.
+
+- Found and fixed: Safari's engine refused the fonts in the page pictures used while scrolling; browsers checked every file again on each visit.
+- After these fixes the page tests in Safari's engine and the simulated iPhone, the scrolling tests in the other three setups, and the switch and background tests in Edge and Safari's engine were repeated. Two scrolling tests failed once each while several browsers ran at the same time: one in Safari's engine, one in Firefox. Alone they passed 10 of 10 and 4 of 4, the same as without the fixes.
+
 **Browser setups:** Edge, Firefox, Safari's engine (WebKit), a simulated iPhone 15 and a simulated Pixel 7. The simulations copy the screen, touch and browser engine; they are not real phones. 
 
 **Notes on the last full round**
