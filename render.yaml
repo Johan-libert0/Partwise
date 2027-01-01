@@ -1,4 +1,4 @@
-# Backup hosting. Railway is the first choice (see docs/SETUP.md).
+# Website hosting on Render's free plan (see docs/SETUP.md). In a copy of this repository, change VITE_DATA_URL to its own address.
 services:
   - type: web
     name: partwise
@@ -7,7 +7,7 @@ services:
     staticPublishPath: web/dist
     envVars:
       - { key: VITE_NETWORK, value: mainnet+testnet }
-      - { key: VITE_DATA_URL, sync: false }
+      - { key: VITE_DATA_URL, value: 'https://raw.githubusercontent.com/Johan-libert0/Partwise/data' }
     routes:
       - { type: rewrite, source: '/*', destination: /index.html }
     headers:

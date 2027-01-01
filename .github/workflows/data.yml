@@ -3,13 +3,15 @@ name: Data job
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
+  # A change to this file also starts it, so the first run needs no click.
+  push: { branches: [main], paths: [.github/workflows/data.yml] }
   workflow_dispatch:
 concurrency: { group: data, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
   run:
-    # Off until the repository variable DATA_JOB is set to "on", so that it uses no minutes before the site is online. Starting it by hand always works.
-    if: github.event_name == 'workflow_dispatch' || vars.DATA_JOB == 'on'
+    # To pause it, set the repository variable DATA_JOB to "off". Starting it by hand always works.
+    if: github.event_name == 'workflow_dispatch' || vars.DATA_JOB != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:

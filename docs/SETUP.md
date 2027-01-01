@@ -40,9 +40,11 @@ In one run the script deploys the contracts, lists the tokens, sets the limits (
 **GitHub (code and data job).** Create a public repository and upload this folder. Then:
 1. Settings → Secrets and variables → Actions → New repository secret: `KEEPER_KEY`, with the contents of `.secrets/keeper.key`.
 2. Optional variable `SEC_CONTACT`: the address of your public help page. Not a personal email.
-3. Actions → Data job → Run workflow. This creates the `data` branch. Then add a repository variable `DATA_JOB` with the value `on` (Settings → Secrets and variables → Actions → Variables). The site can only read the `data` branch if the repository is public. A private one also has a monthly limit of free minutes. Afterwards it runs about every 15 minutes. GitHub can delay runs at busy times, and pauses schedules in public repositories after 60 days without activity; the Actions page then shows a button to turn it on again.
+3. The data job starts by itself, about every 15 minutes, and creates the `data` branch on its first run. Without `KEEPER_KEY` it collects everything but only reports risks and cannot start a safety hold. To pause it, add a repository variable `DATA_JOB` with the value `off`. The site can only read the `data` branch if the repository is public. A private one also has a monthly limit of free minutes. GitHub can delay runs at busy times, and pauses schedules in public repositories after 60 days without activity; the Actions page then shows a button to turn it on again.
 
-**Railway (website).** New project → Deploy from GitHub repository. In the service settings:
+**Render (website).** New → Blueprint, choose the repository, Apply. `render.yaml` holds all settings; in a copy of the repository, change `VITE_DATA_URL` there first. The free plan includes 5 GB a month.
+
+**Railway (alternative).** New project → Deploy from GitHub repository. In the service settings:
 
 | Setting | Value |
 |---|---|
@@ -54,8 +56,6 @@ In one run the script deploys the contracts, lists the tokens, sets the limits (
 | Variable `VITE_DATA_URL` | `https://raw.githubusercontent.com/<owner>/<repository>/data` |
 
 Railway's documentation says static sites are free, with no bandwidth limit.
-
-**Render (backup).** New → Blueprint, choose the repository. `render.yaml` holds the settings; enter `VITE_DATA_URL` when asked. The free plan includes 5 GB a month.
 
 ## Change the name
 `BRAND` in `web/src/lib/config.ts` and the title in `web/index.html`. The data job introduces itself to other services as `market-data-job`; set `CLIENT_NAME` to change that.
