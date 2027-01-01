@@ -8,7 +8,7 @@ Deployed 31 December 2026 with the owner's confirmation. Fees: 0.000215 ETH ($0.
 | Zap (dollar trading) | [0x365A8Bc687dBCc3D53D77c90F2B06d4451C4eaca](https://robinhoodchain.blockscout.com/address/0x365A8Bc687dBCc3D53D77c90F2B06d4451C4eaca) |
 | Contest | [0xf630ec7750BF3e4b349fD35c91275E978eC74C9b](https://robinhoodchain.blockscout.com/address/0xf630ec7750BF3e4b349fD35c91275E978eC74C9b) |
 
-Owner of all three: `0xF060e6f9beb38d71af9e5FE6812091088CBD030E`. Limits: $10 per wallet, $200 in total. Fee 0.5%. Nine tokens. No market was opened.
+Owner of all three: `0xF060e6f9beb38d71af9e5FE6812091088CBD030E`. Limits: $10 per wallet, $200 in total. Fee 0.5%. Nine tokens. No market was opened that day.
 
 **Careful:** the same temporary wallet deployed both versions, so some addresses exist on both networks with a different meaning. `0x365A8Bc687dBCc3D53D77c90F2B06d4451C4eaca` is Version 2's Zap here, but Version 1's Hub on the test network. Always check the network as well.
 
@@ -33,3 +33,12 @@ Owner of all three: `0xF060e6f9beb38d71af9e5FE6812091088CBD030E`. Limits: $10 pe
 - Zap.transferOwnership: [0x7c6e40dc45…](https://robinhoodchain.blockscout.com/tx/0x7c6e40dc45dc8494bccda4419473b39bb7572db18213e3039281b34f56ea0d48)
 - Contest.transferOwnership: [0xb537054d7b…](https://robinhoodchain.blockscout.com/tx/0xb537054d7b997da84c7abfc4b9f769cc3a5b12d507a0b9f6b97ae748bfa9cc02)
 - return the unused ETH to the owner: [0x09e6280737…](https://robinhoodchain.blockscout.com/tx/0x09e6280737632cea1bcd00db2563a5609bb801be2d036ab3553d89110c0d50d0)
+
+## First market
+1 January 2027, by the owner's own wallet: "Ethereum by use", market 0, opened with 0.0031 ETH. Read back from the network afterwards: nothing on hold, and everything fully backed.
+
+- [Open the market](https://robinhoodchain.blockscout.com/tx/0x8861c8f78536a9b431e99e5a17119a25c823dc2672faba21afb1aebab01f5860)
+- [Split 0.0003 ETH](https://robinhoodchain.blockscout.com/tx/0x1d6b3b4f2ac04ecbd225973e9b00abf34af2c1f0a3b55ffe7369c5ebd1f62a45)
+- [Join and withdraw it](https://robinhoodchain.blockscout.com/tx/0xa34d65bb8b6a7a48e6464114ffb4ceea35af249b323d7a8c625100852798e12b)
+- [Buy a part with 0.00016 ETH](https://robinhoodchain.blockscout.com/tx/0x27f617dbca9deb2771da1cc02f92d7d0facc1cfc1c248b63aa3ab88c1d861d8b)
+- [Sell it again](https://robinhoodchain.blockscout.com/tx/0xa0f4c051306edfeac507bdd6e7e3ab6e341a138278027aa450afdafe12653eb2)

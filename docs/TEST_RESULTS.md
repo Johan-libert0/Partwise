@@ -152,3 +152,10 @@ Added on 1 January 2027, for both versions: "What is it worth?", expected agains
 - Ran out of time while two browsers were busy, then passed 3 of 3 alone: two page tests in the simulated iPhone, Live proof in Firefox, and the switch test that opens 22 pages in Safari's engine. That last one now has two minutes.
 - In the failed real-token round, a purchase with USDG waited more than 40 seconds at "Checking the transaction…", before anything was sent. It passed in both later rounds. The cause was not proven; the private copy fetches the exchange's data slowly.
 - Safari's engine sometimes opens Live proof 56 pixels above its end when coming from below. That is one step of the test's wheel, which seems to reach the new page. It also happened before this change, and is not fixed.
+
+## The X icon, and the background of long menus
+
+1 January 2027. The icon at the bottom of the sidebar has no link yet (`X_URL` in `web/src/lib/config.ts`). When a long menu was scrolled, the background lines ended above its last icons; they now fill the sidebar at any length.
+
+- Switch, menu and background: 19 of 19 in all five setups, including a new check of a scrolled menu.
+- Pages and scrolling: Edge 92 of 92, Safari's engine 82 of 82, simulated iPhone 78 (4 do not apply). Firefox and the simulated Pixel did not repeat these. Wallet tests were not repeated; nothing about trading changed.

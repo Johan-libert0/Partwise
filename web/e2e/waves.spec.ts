@@ -80,6 +80,16 @@ test('lines are in the light theme, the phone menu and pop-ups too', async ({ pa
   })
   await page.getByRole('button', { name: 'Open menu' }).click()
   await expect.poll(() => painted('.side > .wave-part')).toBe(true)
+  // A menu longer than the screen: the lines still fill all of it at its end.
+  await page.setViewportSize({ width: 390, height: 560 })
+  const gap = () => page.locator('.side').evaluate((e) => {
+    e.scrollTo(0, 1e5)
+    const [s, c] = [e.getBoundingClientRect(), e.querySelector(':scope > .wave-part')!.getBoundingClientRect()]
+    return { scrolled: e.scrollTop > 50, off: Math.max(Math.abs(s.top - c.top), Math.abs(s.bottom - c.bottom), Math.abs(s.left - c.left), Math.abs(s.right - c.right)) }
+  })
+  await expect.poll(async () => { const g = await gap(); return g.scrolled && g.off <= 1.5 }).toBe(true)
+  await expect(page.locator('.side-tools').getByRole('img', { name: 'X', exact: true })).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 800 })
   await page.keyboard.press('Escape')
   await page.locator('.top').getByRole('button', { name: 'Connect wallet' }).click()
   await expect.poll(() => painted('dialog .wave-part')).toBe(true)

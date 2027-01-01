@@ -38,6 +38,7 @@ function still(shell: HTMLElement, scrolled: number, height: number) {
       const img = document.createElement('img')
       img.className = el.className
       img.style.cssText = el.style.cssText
+      if (el.matches('.side > .wave-part')) img.style.cssText += ';position:absolute;inset:0;width:100%;height:100%' // nothing is fixed to the screen in a picture
       img.src = el.width && el.height ? el.toDataURL() : ''
       to.replaceWith(img)
     } else if (el instanceof HTMLInputElement) to.setAttribute('value', el.value)

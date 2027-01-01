@@ -9,7 +9,7 @@ import LiquidPages from './components/LiquidPages.tsx'
 import { Icon, Skeleton } from './components/ui.tsx'
 import { WalletButton } from './components/Wallet.tsx'
 import { Lines, Waves } from './components/Waves.tsx'
-import { BASE, BRAND, CHAIN, D, IS_TEST } from './lib/config.ts'
+import { BASE, BRAND, CHAIN, D, IS_TEST, X_URL } from './lib/config.ts'
 import { useSettings } from './lib/data.ts'
 import { useWallet } from './lib/wallet.ts'
 import { PAGES } from './pages.tsx'
@@ -28,6 +28,8 @@ const phone = window.matchMedia('(max-width: 720px)')
 const usePhone = () => useSyncExternalStore((f) => (phone.addEventListener('change', f), () => phone.removeEventListener('change', f)), () => phone.matches)
 
 export const Logo = () => <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="15" height="26" rx="3" fill="currentColor" /><rect x="20" y="3" width="9" height="12" rx="3" fill="currentColor" opacity="0.65" /><rect x="20" y="17" width="9" height="12" rx="3" fill="currentColor" opacity="0.4" /></svg>
+
+const XMark = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
 
 const saved = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* optional */ } }
@@ -97,6 +99,7 @@ export default function App() {
           <div className="side-tools">
             <button type="button" className="icon-btn" onClick={theme} aria-label={dark ? 'Use light colours' : 'Use dark colours'}><Icon name={dark ? 'sun' : 'moon'} /></button>
             <button type="button" className="icon-btn" onClick={fold} aria-label={open || !small ? 'Shrink or expand the menu' : 'Expand the menu'}><Icon name="fold" /></button>
+            {X_URL ? <a className="icon-btn" href={X_URL} target="_blank" rel="noreferrer" aria-label={`${BRAND} on X`}><XMark /></a> : <span className="icon-btn" role="img" aria-label="X"><XMark /></span>}
           </div>
         </div>
       </aside>
