@@ -1,6 +1,6 @@
 # Test results
 
-31 December 2026. Version 1 results first, then Version 2. All are from the final code, except where a row or note says otherwise.
+Started 31 December 2026, last updated 1 January 2027. The newest results are under "Worth, proof, earnings weeks and the heading font". Older sections describe the site as it was then.
 
 | Suite | Result | What it covers |
 |---|---|---|
@@ -63,6 +63,22 @@ Added on 1 January 2027, for both versions. All three suites ran in each of the 
 - Found and fixed: in Firefox, slow single notches of a mouse wheel never reached the next page, because the liquid copied the lines from another canvas; underlines hidden by the letters' outline; page pictures 15 pixels too wide on pages without a scrollbar; menu icons hard to see on bright lines.
 - Afterwards the lines were dimmed to 12%, and the outline around letters and icons was removed: on the owner's computer it once turned a menu word into a white block, which could not be reproduced here. The background, accessibility and menu tests were repeated and passed in all 5 setups; the wallet tests were not.
 - Speed while scrolling: 60 frames a second on this computer's graphics chip. Without one, about 19 in Safari's engine, 50 in Firefox and 56 in Edge.
+
+## Worth, proof, earnings weeks and the heading font
+Added on 1 January 2027, for both versions: "What is it worth?", expected against reported results, the Live proof page, earnings-week contests, and Instrument Sans for every heading.
+
+| Suite | Result | What it covers |
+|---|---|---|
+| Site logic | 28 of 28 passed | As before, plus worth, reported results and earnings-week scoring |
+| Data job | 12 of 12 passed | As before, plus reading the reported figures from SEC filings |
+| Pages on the test side | Edge and Safari's engine 87 checks, simulated Pixel 85, simulated iPhone 84, all passed. Firefox 86 of 87: "opens quickly" failed | As before, plus the new pages and the heading font on 9 pages |
+| Wallet actions on the test side | 17 of 17 in each of the 5 setups | As before, plus an earnings week from start to winner, and no answer for a market with little money in it |
+| The switch and the background | 19 of 19 in Edge, Firefox, Safari's engine and the simulated iPhone. Simulated Pixel 18 of 19, see below | As before |
+| Trading on the real side | 10 of 10 in each of the 5 setups, see the last note | On a private copy of the real network, as before, plus the proof page against the real tokens in the contract |
+
+- The simulated Pixel failed "the lines move" once. Repeated, it passed 6 of 6. The cause was not found.
+- In the first round all 5 setups stopped at claiming test dollars, because an interrupted earlier run had already claimed with the same practice wallet. On a fresh practice chain all passed.
+- Safari's engine at first stopped at the third real-side test: the wallet's balances were not there within 15 seconds. The private copy needs about 7 seconds to fetch a new wallet's balances, against 0.6 on the real network. The test now loads them before it starts, and passed 10 of 10 twice in that engine. The other four setups passed before this change to the test.
 
 **Browser setups:** Edge, Firefox, Safari's engine (WebKit), a simulated iPhone 15 and a simulated Pixel 7. The simulations copy the screen, touch and browser engine; they are not real phones. 
 

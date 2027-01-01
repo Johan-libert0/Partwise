@@ -28,7 +28,12 @@ async function raw(from: Address, to: Address, data: Hex) {
 }
 
 let snapshot = ''
-test.beforeAll(async () => { snapshot = await rpc('evm_snapshot') })
+test.beforeAll(async () => {
+  // The copy fetches whatever it has not seen yet from the real network, one item at a time: about 7 seconds for a new wallet,
+  // against 0.6 on the real network itself. Reading the balances here keeps that wait out of the tests.
+  await Promise.all(PRACTICE.flatMap((who) => [REAL.dollars, ...D.assets.map((a) => a.token)].map((t) => holds(t, who as Address))))
+  snapshot = await rpc('evm_snapshot')
+})
 test.afterAll(async () => { await rpc('evm_revert', [snapshot]) })
 
 async function makeMarket(page: Page, asset: string, title: string, amount: string, names: [string, string][]) {
