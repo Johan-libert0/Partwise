@@ -133,3 +133,22 @@ Added on 1 January 2027, for both versions: "What is it worth?", expected agains
 - Reuse terms for the Google and SpaceX feeds: no rule specific to the feeds was found
 - The GitHub and Railway setup
 - An independent security audit
+
+## Weekly report, the address on shared pictures, and a data job that restarts itself
+
+1 January 2027, for both versions.
+
+| Tests | Result | Notes |
+|---|---|---|
+| Site logic | 30 of 30 passed | Two new ones: the seven days, and how a change is told |
+| Pages on the test side | Firefox 91 of 92. Before the correction below: Edge and Safari's engine 87 of 92, simulated Pixel 85 and iPhone 82 (3 and 4 do not apply) | New: the report's figures agree with each part's own page, and its picture can be saved |
+| Scrolling tests after the correction | Edge 14 of 14, Safari's engine 13 of 14, simulated Pixel 12 and iPhone 11 (the rest do not apply) | |
+| The switch and the background | Edge 19 of 19, Safari's engine 18 of 19 | |
+| Every action in the browser | 17 of 17 in Edge | Not repeated in the other setups |
+| Real tokens on a private copy | 10 of 10 twice in Edge, after one failed round | Not repeated in the other setups |
+| Data job | Six runs in a row were started by the run before, no problems in any | GitHub's own timer had not started a run by then |
+
+- Most failures in the first round came from the tests, which still expected Leaderboard to follow News. Weekly report now lies between them.
+- Ran out of time while two browsers were busy, then passed 3 of 3 alone: two page tests in the simulated iPhone, Live proof in Firefox, and the switch test that opens 22 pages in Safari's engine. That last one now has two minutes.
+- In the failed real-token round, a purchase with USDG waited more than 40 seconds at "Checking the transaction…", before anything was sent. It passed in both later rounds. The cause was not proven; the private copy fetches the exchange's data slowly.
+- Safari's engine sometimes opens Live proof 56 pixels above its end when coming from below. That is one step of the test's wheel, which seems to reach the new page. It also happened before this change, and is not fixed.

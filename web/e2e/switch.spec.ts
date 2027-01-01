@@ -222,12 +222,13 @@ test('a folded menu hides its switch and the top one stays', async ({ page }) =>
   await expect(top(page)).toBeVisible()
 })
 test('each version has its own risk checks, and no page has errors', async ({ page }) => {
+  test.setTimeout(120_000) // 22 page loads; each still has its own 15 seconds
   const problems: string[] = []
   const files: string[] = []
   page.on('pageerror', (e) => problems.push(e.message))
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text()))
   page.on('request', (r) => r.url().includes('/data/') && files.push(new URL(r.url()).pathname))
-  for (const path of ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/leaderboard', '/contest', '/proof', '/help']) {
+  for (const path of ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/report', '/leaderboard', '/contest', '/proof', '/help']) {
     for (const base of ['', '/test']) {
       files.length = 0
       await page.goto(base + path)

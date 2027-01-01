@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { at } from './wallet.ts'
 
-const PATHS = ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/leaderboard', '/contest', '/proof', '/help', '/no-such-page']
+const PATHS = ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/report', '/leaderboard', '/contest', '/proof', '/help', '/no-such-page']
 const ready = async (page: Page) => {
   await expect(page.locator('.main h1').first()).toBeVisible()
   await expect(page.locator('.main .skeleton')).toHaveCount(0)

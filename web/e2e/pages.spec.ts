@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { fakeFeed } from './feed.ts'
 import { ACCOUNTS, addWallet, at } from './wallet.ts'
 
-const PAGES = ['/', '/markets', '/market/0', '/worth/0?part=1', '/portfolio', '/activity', '/news', '/leaderboard', '/contest', '/proof', '/create', '/test-money', '/help', '/admin', '/no-such-page', '/market/999']
+const PAGES = ['/', '/markets', '/market/0', '/worth/0?part=1', '/portfolio', '/activity', '/news', '/report', '/leaderboard', '/contest', '/proof', '/create', '/test-money', '/help', '/admin', '/no-such-page', '/market/999']
 const ready = async (page: Page) => {
   await expect(page.locator('h1').first()).toBeVisible()
   await expect(page.locator('.skeleton')).toHaveCount(0)
@@ -166,12 +166,12 @@ test('the hero holds the heading, the introduction and two buttons, in the middl
   await expect(page).toHaveURL(/\/market\/\d+$/)
 })
 test('dark grey page, sections see-through and never a closed box', async ({ page }) => {
-  for (const path of ['/markets', '/market/0', '/create', '/help', '/worth/0', '/proof', '/contest', '/news', '/portfolio']) {
+  for (const path of ['/markets', '/market/0', '/create', '/help', '/worth/0', '/proof', '/contest', '/news', '/report', '/portfolio']) {
     await page.goto(at(path))
     await ready(page)
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(38, 38, 38)')
     const cards = await page.locator('.main .card').evaluateAll((all) => all.map((e) => { const c = getComputedStyle(e); return { fill: c.backgroundColor, lines: [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth].join(' '), frame: e.classList.contains('frame') } }))
-    if (path !== '/worth/0') expect(cards.length).toBeGreaterThan(0)
+    if (path !== '/worth/0' && path !== '/report') expect(cards.length).toBeGreaterThan(0)
     expect(cards.filter((c) => c.frame).length, path).toBe(path === '/market/0' ? 1 : 0)
     for (const h of await page.locator('.main :is(h1, h2, h3, th, summary, .facts dt, .activity-ribbon__label), .side :is(.logo .label, .branched-menu__head)').evaluateAll((all) => all.map((e) => { const c = getComputedStyle(e); return `${c.fontWeight} ${c.fontStretch} ${e.matches('.hero > h1') ? 'front ' : ''}${c.fontFamily}` }))) expect(h).toMatch(/^700 (75% |100% front )"?Instrument Sans/)
     for (const c of cards) expect(c, path).toEqual({ fill: 'rgba(0, 0, 0, 0)', lines: c.frame ? '0px 0px 0px 0px' : '1px 0px 0px 0px', frame: c.frame })

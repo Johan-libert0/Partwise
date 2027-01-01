@@ -1,12 +1,13 @@
 // One question for each part of each market: what is it worth? The answer is the price its traders pay.
-import { useMemo, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useParams, useSearchParams } from 'react-router'
 import ActivityRibbon from '../components/ActivityRibbon.jsx'
-import { Button, color, Empty, LinkButton, Modal, Problem, Skeleton } from '../components/ui.tsx'
+import { Empty, LinkButton, Problem, Skeleton } from '../components/ui.tsx'
+import { PartsBar, SharePicture } from '../components/Worth.tsx'
 import { reported } from '../../../shared/segments.ts'
 import { shareHistory, valueAt } from '../lib/book.ts'
 import { picture } from '../lib/card.ts'
-import { BRAND, IS_TEST } from '../lib/config.ts'
+import { BRAND, IS_TEST, SITE } from '../lib/config.ts'
 import { useFigures, useMarkets, useNews, useNow, type Market } from '../lib/data.ts'
 import { date, pct, usd } from '../lib/format.ts'
 import type { Row } from '../lib/history.ts'
@@ -25,7 +26,6 @@ export default function Worth() {
   const now = Math.floor(useNow() / 60) * 60
   const small = useNarrow()
   const [at, setAt] = useState<number | null>(null)
-  const [card, setCard] = useState<{ url: string; file: File } | null>(null)
   const m = markets?.find((x) => x.id === id)
   const part = Math.min(Math.max(0, Number(query.get('part')) || 0), (m?.parts.length ?? 1) - 1)
   const points = useMemo(() => (m && history ? shareHistory(history, m.id, part, m.weights) : []), [history, m?.id, part]) // eslint-disable-line
@@ -51,20 +51,10 @@ export default function Worth() {
   const whole = !!points[0] && points[0].time <= now - MONTH
   const change = move(p.share, valueAt(points, now - MONTH) ?? p.share, whole)
   const detail = `${usd(p.share * m.assetUsd)} of each ${usd(m.assetUsd)} ${m.asset.symbol} token.`
-  const draw = async () => {
-    const c = await picture({
-      company, question, answer: pct(p.share), of: `of ${m.asset.name}`, detail, move: change, line: samples.map((s) => s.value), brand: BRAND,
-      parts: m.parts.map((x) => ({ name: x.name, share: x.share, on: x.index === part })), source: `${IS_TEST ? 'Test money, no real value. ' : ''}Set by traders, ${date(Date.now())}`,
-    })
-    const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/png'))
-    if (blob) setCard({ url: c.toDataURL('image/png'), file: new File([blob], `${question.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase()}.png`, { type: 'image/png' }) })
-  }
-  const canShare = !!card && !!navigator.canShare?.({ files: [card.file] })
-  const save = () => {
-    const url = URL.createObjectURL(card!.file)
-    Object.assign(document.createElement('a'), { href: url, download: card!.file.name }).click()
-    setTimeout(() => URL.revokeObjectURL(url), 10_000)
-  }
+  const draw = () => picture({
+    company, question, answer: pct(p.share), of: `of ${m.asset.name}`, detail, move: change, line: samples.map((s) => s.value), brand: BRAND, site: SITE,
+    parts: m.parts.map((x) => ({ name: x.name, share: x.share, on: x.index === part })), source: `${IS_TEST ? 'Test money, no real value. ' : ''}Set by traders, ${date(Date.now())}`,
+  })
   return (
     <div className="worth">
       <Problem error={error} />
@@ -73,7 +63,7 @@ export default function Worth() {
       <div className="head">
         <div><p className="worth-answer">{pct(share)} <span>of {m.asset.name}</span></p>
           <p>{then ? `At ${then.label}` : <>{detail} <span className={change.up === null ? '' : change.up ? 'up' : 'down'}>{change.text}</span></>}</p></div>
-        <div className="row wrap"><LinkButton className="btn main-action" to={market} viewTransition>Trade this part</LinkButton><Button className="btn" onClick={() => void draw()}>Share as a picture</Button></div>
+        <div className="row wrap"><LinkButton className="btn main-action" to={market} viewTransition>Trade this part</LinkButton><SharePicture draw={draw} name={question} alt={`${question} ${pct(p.share)} of ${m.asset.name}.`} /></div>
       </div>
       <p className="hint">{usd(m.valueUsd)} held in this market{IS_TEST ? ', test money' : ''}. The less it holds, the more a single trade moves the answer.</p>
       <section aria-label="The last 30 days">
@@ -82,17 +72,10 @@ export default function Worth() {
         {events.length > 0 && <p className="hint">The marks show when something was published, not why the price moved. Select one to read it.</p>}
       </section>
       <section><h2>All of {m.asset.name}, split by what traders pay</h2>
-        <ul className="worth-parts" data-rows={small || m.parts.length > 6}>{m.parts.map((x) => (
-          <li key={x.index} style={{ flexGrow: Math.max(x.share, 0.004) }}><Link to={`/worth/${m.id}?part=${x.index}`} replace preventScrollReset aria-current={x.index === part ? 'true' : undefined} title={`${x.name}, ${pct(x.share)}`}>
-            <span className="worth-bar" style={{ background: color(x.index), '--t': `var(--t${Math.min(x.index, 8)})`, '--w': x.share } as CSSProperties}><b>{pct(x.share)}</b></span><span className="worth-name">{x.name}</span></Link></li>
-        ))}</ul>
+        <PartsBar m={m} part={part} rows={small || m.parts.length > 6} />
         <p className="hint">Parts are trading units, not legal claims on a company’s business.</p>
       </section>
       <Reality m={m} rows={history!} part={part} />
-      <Modal open={!!card} onClose={() => setCard(null)} title="Share as a picture">
-        {card && <><img className="worth-picture" src={card.url} width="1200" height="630" alt={`${question} ${pct(p.share)} of ${m.asset.name}.`} />
-          <div className="row wrap"><Button className="btn main-action" onClick={save}>Save picture</Button>{canShare && <Button className="btn" onClick={() => void navigator.share({ files: [card.file] }).catch(() => {})}>Share</Button>}</div></>}
-      </Modal>
     </div>
   )
 }

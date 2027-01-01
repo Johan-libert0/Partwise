@@ -45,7 +45,7 @@ Every part of every market has a page that answers one question, such as "What i
 - **The answer** is the share of the company that traders currently pay for this part, and the same in dollars of one token. It is a market price, not a valuation by experts.
 - **The chart** covers the last 30 days, or the time since the market opened. Marks show when company results, filings or news were published. Select one to read it. A mark does not mean that it moved the price.
 - **The bar** shows the whole company. Select another part to see its answer.
-- **Share as a picture** makes an image on your device to save or send. Test money pictures say so.
+- **Share as a picture** makes an image on your device to save or send. It carries the site's address. Test money pictures say so.
 - **Money held** stands next to the answer, because a small market is easy to move. Below $50 there is no answer.
 
 ### Price against reality
@@ -54,6 +54,13 @@ At the bottom of the same page, for companies. It shows what traders paid for ea
 - "Not reported" means the company gives no figure for that part alone. We do not estimate one.
 - Revenue is not the same as worth. A young business can be worth a lot before it earns much.
 - A market that opened after the results has no earlier price to show. From the next results on, it has.
+
+## Weekly report
+**Weekly report** in the menu shows the last seven days: the part whose share changed most, then every market as one bar split into its parts, most money first. The figures are what traders paid, not a forecast. Select a part to open its own page.
+
+- It is always up to date: the seven days end now. A market younger than that counts from its opening.
+- Markets that hold less than $50 are left out, and the page says how many.
+- **Share as a picture** makes one image with the biggest change and up to four markets.
 
 ## Full sets
 **Split** turns a token into one of every part, with no fee. **Join and withdraw** turns a full set back into the token. This always works, whatever the prices are.

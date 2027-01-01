@@ -49,7 +49,7 @@ async function makeMarket(page: Page, asset: string, title: string, amount: stri
 test('nothing on the real site speaks of test money, and the risks are stated', async ({ page }) => {
   const outside = new Set<string>()
   page.on('request', (r) => outside.add(new URL(r.url()).host))
-  for (const path of ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/leaderboard', '/contest', '/proof', '/help']) {
+  for (const path of ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/report', '/leaderboard', '/contest', '/proof', '/help']) {
     await page.goto(path)
     await expect(page.locator('h1')).toBeVisible()
     await page.waitForTimeout(400)
@@ -220,6 +220,8 @@ test('the proof page matches the real tokens in the contract, and a small market
   await page.goto('/worth/1')
   await expect(page.getByRole('heading', { name: 'What is Cars worth?' })).toBeVisible({ timeout: 40_000 })
   await expect(page.getByText('There is no fair answer yet.')).toBeVisible()
+  await page.goto('/report')
+  await expect(page.getByRole('heading', { name: 'No report yet' })).toBeVisible({ timeout: 40_000 })
   await page.goto('/contest')
   await expect(page.getByText('No earnings-week contest is open.')).toBeVisible({ timeout: 40_000 })
 })

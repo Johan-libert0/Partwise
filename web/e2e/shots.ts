@@ -2,7 +2,7 @@
 import { chromium } from '@playwright/test'
 import { ACCOUNTS, addWallet } from './wallet.ts'
 const [dir, width = '1440', theme = 'light', ...only] = process.argv.slice(2)
-const paths = only.length ? only : ['/', '/markets', '/market/0', '/portfolio', '/activity', '/news', '/leaderboard', '/contest', '/proof', '/create', '/test-money', '/help', '/admin']
+const paths = only.length ? only : ['/', '/markets', '/market/0', '/portfolio', '/activity', '/news', '/report', '/leaderboard', '/contest', '/proof', '/create', '/test-money', '/help', '/admin']
 const b = await chromium.launch({ channel: 'msedge' })
 await Promise.all([0, 1, 2].map(async (lane) => {
   const c = await b.newContext({ viewport: { width: Number(width), height: Number(width) < 700 ? 844 : 900 }, reducedMotion: 'reduce', baseURL: process.env.BASE ?? 'http://127.0.0.1:4173' })

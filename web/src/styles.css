@@ -377,7 +377,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); animation: fade 0.2s; }
 .worth > p:not(.hint) { max-width: 60ch; }
 .worth > .hint { margin-top: -6px; }
 .worth .head p { margin-top: 10px; max-width: none; }
-.worth .head .worth-answer { margin: 0; color: var(--ink); font-family: var(--head); font-stretch: 75%; font-weight: 700; font-size: clamp(2.75rem, 2rem + 3vw, 3.75rem); line-height: 1; letter-spacing: 0.01em; word-spacing: 0.15em; font-variant-numeric: tabular-nums; }
+:is(.worth .head .worth-answer, .report .worth-answer) { margin: 0; color: var(--ink); font-family: var(--head); font-stretch: 75%; font-weight: 700; font-size: clamp(2.75rem, 2rem + 3vw, 3.75rem); line-height: 1; letter-spacing: 0.01em; word-spacing: 0.15em; font-variant-numeric: tabular-nums; }
 .worth-answer span { font-size: 0.45em; letter-spacing: 0.02em; }
 .worth section { display: flex; flex-direction: column; gap: 14px; }
 .worth-parts { display: flex; gap: 3px; list-style: none; }
@@ -388,6 +388,10 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); animation: fade 0.2s; }
 .worth-bar { display: flex; align-items: center; height: 46px; padding-left: 12px; border-radius: 6px; overflow: hidden; }
 .worth-bar b { color: var(--t); font-weight: 500; }
 .worth-name { display: block; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report > section { border-top: 1px solid var(--line); padding-top: 20px; }
+.report > section .head { align-items: baseline; }
+.report > section .head p { margin: 0; }
+.report .worth-answer span { word-spacing: 0.12em; }
 .worth-picture { display: block; width: 100%; height: auto; border-radius: 8px; }
 /* Too little room side by side, or many parts: one line for each, with its share behind a bar drawn to scale. */
 .worth-parts[data-rows='true'] { flex-direction: column; gap: 6px; }

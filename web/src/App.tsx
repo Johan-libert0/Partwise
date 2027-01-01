@@ -1,4 +1,4 @@
-import { Activity01Icon, ChartBarBigIcon, DashboardSquare01Icon, DropletIcon, ChampionIcon, HelpCircleIcon, News01Icon, PlusSignIcon, SecurityCheckIcon, Settings02Icon, Wallet01Icon } from '@hugeicons/core-free-icons'
+import { Activity01Icon, Calendar03Icon, ChartBarBigIcon, DashboardSquare01Icon, DropletIcon, ChampionIcon, HelpCircleIcon, News01Icon, PlusSignIcon, SecurityCheckIcon, Settings02Icon, Wallet01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Suspense, useEffect, useMemo, useState, type ReactNode, useSyncExternalStore } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router'
@@ -17,7 +17,7 @@ import { PAGES } from './pages.tsx'
 const page = (path: string, label: string, icon: MenuIcon) => ({ value: path, href: BASE + path, label, icon })
 const SECTIONS: MenuSection[] = [
   { label: 'Trade', children: [page('/markets', 'Markets', DashboardSquare01Icon), page('/portfolio', 'Portfolio', Wallet01Icon), page('/activity', 'Activity', Activity01Icon), page('/create', 'Create market', PlusSignIcon)] },
-  { label: 'Explore', children: [page('/news', 'News', News01Icon), page('/leaderboard', 'Leaderboard', ChartBarBigIcon), page('/contest', 'Contest', ChampionIcon), page('/proof', 'Live proof', SecurityCheckIcon)] },
+  { label: 'Explore', children: [page('/news', 'News', News01Icon), page('/report', 'Weekly report', Calendar03Icon), page('/leaderboard', 'Leaderboard', ChartBarBigIcon), page('/contest', 'Contest', ChampionIcon), page('/proof', 'Live proof', SecurityCheckIcon)] },
   { label: 'Support', children: [...(D.desk ? [page('/test-money', 'Get test money', DropletIcon)] : []), page('/help', 'Help', HelpCircleIcon)] },
 ]
 const OWNER: MenuSection = { label: 'Owner', children: [page('/admin', 'Owner settings', Settings02Icon)] }

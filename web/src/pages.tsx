@@ -12,6 +12,7 @@ export const PAGES: Record<string, ReactNode> = {
   '/portfolio': page(() => import('./pages/Portfolio.tsx')),
   '/activity': page(() => import('./pages/Activity.tsx')),
   '/news': page(() => import('./pages/News.tsx')),
+  '/report': page(() => import('./pages/Report.tsx')),
   '/leaderboard': page(() => import('./pages/Leaderboard.tsx')),
   '/contest': page(() => import('./pages/Contest.tsx')),
   '/proof': page(() => import('./pages/Proof.tsx')),

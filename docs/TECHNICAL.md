@@ -79,13 +79,16 @@ A point shows the last real value before that moment; a flat line means nothing 
 - **Answer, chart and bar** come from the same records as the market page. The change is measured from 30 days ago, or from the opening of a younger market.
 - **Minimum:** `MIN_HELD` in `web/src/lib/worth.ts` ($50). Below it the page explains why there is no answer, and the market page does not link to it.
 - **Marks:** items in `news.json` for this company. Results come first, then other filings, then news, and never so close that names overlap. Results are recognised by words in the filing's title.
-- **The picture** (`web/src/lib/card.ts`, 1200 by 630) is drawn on the device. Nothing is uploaded.
+- **The picture** (`web/src/lib/card.ts`, 1200 by 630) is drawn on the device. Nothing is uploaded. The address on it is `SITE` in `web/src/lib/config.ts`.
 - Changing between real and test money on this page leads to Markets, because market numbers differ.
 
 ## Price against reality
 - **Source:** the data file inside each company's newest quarterly or annual report at the SEC (`backend/src/reports.ts`), read once a day. It holds the revenue of each line of business. The moment of the results is the first announcement (form 8-K, item 2.02), or the report itself.
 - **Which line is which part** is listed in `shared/segments.ts`: the report's own name, and words that a part's name must contain. A part that fits no line, or more than one, shows "Not reported". "Everything else" gets the remainder only if every other part has a figure.
 - Checked on 1 January 2027 for all eight companies. If a company renames a line, its figure disappears until the list is updated; it never shows a wrong one.
+
+## Weekly report
+`web/src/pages/Report.tsx`, sums in `week()` in `web/src/lib/worth.ts`. Nothing is stored: the browser compares each part's share now with its share seven days ago, both from the network's own records. Changes that round to 0.0 points count as none. It shares the $50 rule, the bar and the picture window with "What is it worth?" (`web/src/components/Worth.tsx`).
 
 ## Live proof
 `web/src/pages/Proof.tsx`, sums in `web/src/lib/proof.ts`. All figures are read at one block.

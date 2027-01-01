@@ -3,8 +3,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { ACCOUNTS, addWallet, at } from './wallet.ts'
 
 test.use({ contextOptions: { reducedMotion: 'no-preference' } })
-const PATHS = ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/leaderboard', '/contest', '/proof', '/test-money', '/help']
-const NAMES = ['', 'Markets', 'Portfolio', 'Activity', 'Create market', 'News', 'Leaderboard', 'Contest', 'Live proof', 'Get test money', 'Help']
+const PATHS = ['/', '/markets', '/portfolio', '/activity', '/create', '/news', '/report', '/leaderboard', '/contest', '/proof', '/test-money', '/help']
+const NAMES = ['', 'Markets', 'Portfolio', 'Activity', 'Create market', 'News', 'Weekly report', 'Leaderboard', 'Contest', 'Live proof', 'Get test money', 'Help']
 const liquid = (page: Page) => page.locator('canvas.liquid')
 
 async function open(page: Page, path: string) {
@@ -84,7 +84,7 @@ test('scrolling walks through every page in order, and back again', async ({ pag
     const { y, end } = await place(page)
     expect(end - y, 'the previous page opens at its end').toBeLessThanOrEqual(2)
   }
-  expect(await went(page)).toEqual([...PATHS.slice(1), '/test-money', '/proof', '/contest', '/leaderboard'])
+  expect(await went(page)).toEqual([...PATHS.slice(1), '/test-money', '/proof', '/contest', '/leaderboard', '/report'])
   await page.goBack()
   await isAt(page, 7)
   await page.goForward()
@@ -143,7 +143,7 @@ test('nothing before the front page or after the last one', async ({ page }) => 
   await toEnd(page)
   await sweep(page, 0.5)
   await page.waitForTimeout(800)
-  await isAt(page, 10)
+  await isAt(page, PATHS.length - 1)
 })
 test('the page under the liquid is the page that appears', async ({ page, browserName }) => {
   test.skip(browserName === 'webkit' && !!test.info().project.use.isMobile, 'measured in the other setups')
@@ -224,7 +224,7 @@ test('the keys that scroll a page go on to the next one', async ({ page }) => {
   await isAt(page, 6)
   await page.keyboard.press('ArrowUp')
   await isAt(page, 5)
-  expect(await went(page)).toEqual(['/leaderboard', '/news'])
+  expect(await went(page)).toEqual(['/report', '/news'])
 })
 test('typing, open windows and the menu are left alone', async ({ page, isMobile }) => {
   await open(page, '/create')
@@ -243,7 +243,7 @@ test('typing, open windows and the menu are left alone', async ({ page, isMobile
   await expect(page.getByRole('dialog')).toBeHidden()
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
   await page.locator('.full-nav').getByRole('link', { name: 'Contest' }).click()
-  await isAt(page, 7)
+  await isAt(page, PATHS.indexOf('/contest'))
 })
 test('a market leads on to the page after Markets, and back to Markets', async ({ page }) => {
   await open(page, '/market/0')
@@ -291,5 +291,5 @@ test('slow single notches of a mouse wheel add up', async ({ page, isMobile }) =
   for (let i = 0; i < 6 && page.url().endsWith('/news'); i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(330) }
   await isAt(page, 6)
   await page.waitForTimeout(800)
-  expect(await went(page)).toEqual(['/leaderboard'])
+  expect(await went(page)).toEqual(['/report'])
 })
