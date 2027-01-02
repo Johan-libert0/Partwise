@@ -155,7 +155,8 @@ Added on 1 January 2027, for both versions: "What is it worth?", expected agains
 
 ## The X icon, and the background of long menus
 
-1 January 2027. The icon at the bottom of the sidebar has no link yet (`X_URL` in `web/src/lib/config.ts`). When a long menu was scrolled, the background lines ended above its last icons; they now fill the sidebar at any length.
+1 January 2027. The icon at the bottom of the sidebar opens https://x.com/PartwiseApp in a new tab since 2 January (`X_URL` in `web/src/lib/config.ts`). When a long menu was scrolled, the background lines ended above its last icons; they now fill the sidebar at any length.
 
 - Switch, menu and background: 19 of 19 in all five setups, including a new check of a scrolled menu.
 - Pages and scrolling: Edge 92 of 92, Safari's engine 82 of 82, simulated iPhone 78 (4 do not apply). Firefox and the simulated Pixel did not repeat these. Wallet tests were not repeated; nothing about trading changed.
+- After adding the link, 2 January: pages gave the same results. In the first round of the 19 switch and background tests, one failed in all five setups because it expected every sidebar link to stay on this site; it now checks only the site's own links. Five others ran out of time while the computer was busy: three in the simulated iPhone, one in the simulated Pixel and one in Safari's engine. All passed when repeated alone.

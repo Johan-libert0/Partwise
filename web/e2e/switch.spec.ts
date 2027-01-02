@@ -114,7 +114,7 @@ test('links, reloads and the Back button stay in the right version', async ({ pa
   await button(page, 'Test').click()
   await expect(page).toHaveURL('/test/news')
   await ready(page)
-  for (const a of await page.locator('.side a').evaluateAll((all) => all.map((x) => x.getAttribute('href')))) expect(a).toMatch(/^\/test(\/|$)/)
+  for (const a of await page.locator('.side a[href^="/"]').evaluateAll((all) => all.map((x) => x.getAttribute('href')))) expect(a).toMatch(/^\/test(\/|$)/)
   await page.locator('.side').getByRole('link', { name: 'Markets', exact: true }).click()
   await expect(page).toHaveURL('/test/markets')
   await page.reload()
@@ -126,7 +126,7 @@ test('links, reloads and the Back button stay in the right version', async ({ pa
   await expect(page).toHaveURL('/news')
   await ready(page)
   await mode(page, 'Real')
-  for (const a of await page.locator('.side a').evaluateAll((all) => all.map((x) => x.getAttribute('href')))) expect(a).not.toMatch(/^\/test(\/|$)/)
+  for (const a of await page.locator('.side a[href^="/"]').evaluateAll((all) => all.map((x) => x.getAttribute('href')))) expect(a).not.toMatch(/^\/test(\/|$)/)
   await page.goto('/test-money') // begins with the same letters, but is not test mode
   await ready(page)
   await mode(page, 'Real')

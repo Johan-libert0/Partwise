@@ -88,7 +88,10 @@ test('lines are in the light theme, the phone menu and pop-ups too', async ({ pa
     return { scrolled: e.scrollTop > 50, off: Math.max(Math.abs(s.top - c.top), Math.abs(s.bottom - c.bottom), Math.abs(s.left - c.left), Math.abs(s.right - c.right)) }
   })
   await expect.poll(async () => { const g = await gap(); return g.scrolled && g.off <= 1.5 }).toBe(true)
-  await expect(page.locator('.side-tools').getByRole('img', { name: 'X', exact: true })).toBeVisible()
+  const x = page.locator('.side-tools').getByRole('link', { name: 'Partwise on X' })
+  await expect(x).toBeVisible()
+  await expect(x).toHaveAttribute('href', 'https://x.com/PartwiseApp')
+  await expect(x).toHaveAttribute('target', '_blank')
   await page.setViewportSize({ width: 390, height: 800 })
   await page.keyboard.press('Escape')
   await page.locator('.top').getByRole('button', { name: 'Connect wallet' }).click()

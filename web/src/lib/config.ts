@@ -10,7 +10,7 @@ export const BRAND = 'Partwise'
 /** The address on shared pictures. */
 export const SITE = 'partwise.lol'
 /** The site's page on X. While this is empty, the icon in the sidebar shows but leads nowhere. */
-export const X_URL: string = ''
+export const X_URL: string = 'https://x.com/PartwiseApp'
 /** True if this site holds both versions, so visitors can switch. */
 export const BOTH = __DEPLOYMENTS__.length > 1
 /** Test money lives under /test. Everything else is real money, so an address always means one version. */
